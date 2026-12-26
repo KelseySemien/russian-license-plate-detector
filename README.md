@@ -15,6 +15,17 @@ The system processes three test images, detects license plate regions with bound
 
 ## 🏗️ Project Structure
 
+```
+.
+├── data/
+│   └── haarcascade_russian_plate_number.xml   # Pre-trained Haar cascade
+├── input_images/                              # Three test images
+├── output_images/                            # Detections with bounding boxes
+├── src/
+│   └── license_plate_recognition.py          # Detection + OCR pipeline
+└── requirements.txt
+```
+
 ## 🚀 How to Run
 
 ### Prerequisites
@@ -74,10 +85,14 @@ Tesseract OCR: Recognizes characters with Russian language support
 
 📊 Results
 Example Output
-Input Image	Detected Plate	
-image1.jpg	✅ Detected	
-image2.jpg	✅ Detected	
-image3.jpg	✅ Detected	
+| Input image | Plate detected | Output |
+| --- | --- | --- |
+| `image1.jpg` | Yes | [`detected_image1.jpg`](output_images/detected_image1.jpg) |
+| `image2.jpg` | Yes | [`detected_image2.jpg`](output_images/detected_image2.jpg) |
+| `image3.jpg` | Yes | [`detected_image3.jpg`](output_images/detected_image3.jpg) |
+
+Detection succeeded on all three test images. OCR accuracy was not measured
+against ground-truth plate numbers, so these results show detection only.
 
 
 🛠️ Technologies Used
