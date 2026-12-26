@@ -120,3 +120,12 @@ Multiple Plates: Detect all plates in a single image
 
 Improved OCR: Use Tesseract's LSTM engine with custom training
 
+
+## Limitations
+
+- **Detection only was demonstrated, on three images.** There is no labeled data, so no precision, recall or false-positive rate. "Detected on all three" says nothing about how it would perform on other images.
+- **The README describes more than the code does.** `src/license_plate_recognition.py` does not import or call Tesseract, and it does not do Gaussian blur or skew correction. It tries four preprocessing variants (original, CLAHE, histogram equalization, adaptive threshold) with three Haar cascade parameter sets and returns the first variant that finds anything. Plate text is never read; the OCR and skew-correction items in the overview and Technologies sections are not implemented here.
+- **One box per image.** The script returns only the largest detection, so images with several plates, or a false detection larger than the real plate, are not handled.
+- **Parameters were tuned by hand on the test images.** Size limits and the multi-strategy fallback were chosen to get a detection on these three pictures, which is why they succeed.
+- **The Haar cascade is an old method** and is sensitive to angle, lighting and image scale; it is not a modern detector, and no comparison to one was made.
+- **Paths are hardcoded.** The script reads images from the user's Desktop and writes to `~/Desktop/plate_detection`, so it does not run from the repository layout shown above without edits.
